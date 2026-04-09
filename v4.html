@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Exposición Legal — Ekole para Colegios</title>
+    <meta name="description" content="Evalúe en 90 segundos el nivel de exposición legal de su colegio en 8 áreas de cumplimiento. Basado en LFPDPPP, CCF Art. 1920 y legislación federal vigente. Gratuito y confidencial.">
+    <meta property="og:title" content="¿Cuál es el nivel de exposición legal de su colegio?">
+    <meta property="og:description" content="Diagnóstico gratuito de 8 áreas de cumplimiento para colegios privados en México. Resultados inmediatos basados en legislación vigente.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ekole.app/diagnostico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper:        #F7F3ED;
+            --surface:      #FFFFFF;
+            --ink:          #1C1917;
+            --ink-light:    #44403C;
+            --ink-muted:    #78716C;
+            --navy:         #1A2744;
+            --navy-mid:     #243860;
+            --navy-light:   #EEF2F9;
+            --red-deep:     #991B1B;
+            --red-mid:      #B91C1C;
+            --red-bg:       #FEF2F2;
+            --red-border:   #FECACA;
+            --amber-deep:   #92400E;
+            --amber-mid:    #B45309;
+            --amber-bg:     #FFFBEB;
+            --amber-border: #FDE68A;
+            --green-deep:   #14532D;
+            --green-bg:     #F0FDF4;
+            --green-border: #BBF7D0;
+            --border:       #E2DDD6;
+            --border-soft:  #EDE9E3;
+            --gold:         #B8860B;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ──────────── DOCUMENT HEADER ──────────── */
+        .doc-header {
+            background: var(--navy);
+            color: white;
+            padding: 0;
+        }
+
+        .doc-header-stripe {
+            height: 4px;
+            background: linear-gradient(to right, #B8860B, #D4A820, #B8860B);
+        }
+
+        .doc-header-inner {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 28px 20px 32px;
+        }
+
+        .doc-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .doc-logo {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+        }
+
+        .doc-logo span {
+            color: #D4A820;
+        }
+
+        .doc-divider-line {
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .doc-type {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.35);
+            text-transform: uppercase;
+        }
+
+        .doc-header h1 {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 28px;
+            font-weight: 400;
+            line-height: 1.25;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+        }
+
+        .doc-header h1 em {
+            font-style: italic;
+            color: #D4A820;
+        }
+
+        .doc-subtitle {
+            font-size: 13px;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        /* SOCIAL PROOF COUNTER */
+        .social-proof-counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 16px;
+        }
+        .social-proof-counter .counter-dot {
+            width: 6px; height: 6px;
+            background: #22C55E;
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        .doc-ref-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .doc-ref-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 4px 10px;
+            border-radius: 2px;
+            text-transform: uppercase;
+            position: relative;
+            cursor: help;
+        }
+
+        /* LEGAL BADGE TOOLTIPS */
+        .doc-ref-badge .badge-tooltip {
+            display: none;
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1C1917;
+            color: rgba(255,255,255,0.9);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 11px;
+            line-height: 1.5;
+            letter-spacing: normal;
+            text-transform: none;
+            white-space: normal;
+            width: 220px;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .doc-ref-badge .badge-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #1C1917;
+        }
+        .doc-ref-badge:hover .badge-tooltip,
+        .doc-ref-badge:focus .badge-tooltip {
+            display: block;
+        }
+
+        /* ──────────── ALERT BANNER ──────────── */
+        .alert-banner {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .alert-banner-inner {
+            background: #FEF3C7;
+            border-left: 4px solid #D97706;
+            padding: 14px 16px;
+            margin: 0;
+        }
+
+        .alert-banner-inner p {
+            font-size: 13px;
+            line-height: 1.55;
+            color: #78350F;
+        }
+
+        .alert-banner-inner strong {
+            color: #92400E;
+        }
+
+        /* ──────────── CONTAINER ──────────── */
+        .container {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 28px 20px 80px;
+        }
+
+        /* ──────────── INSTRUCTIONS ──────────── */
+        .instructions {
+            margin-bottom: 28px;
+        }
+
+        .instructions p {
+            font-size: 14px;
+            color: var(--ink-light);
+            line-height: 1.6;
+        }
+
+        .instructions .honesty-note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--ink-muted);
+            font-style: italic;
+        }
+
+        .time-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        /* ──────────── PROGRESS BAR ──────────── */
+        .progress-wrap {
+            margin-bottom: 24px;
+            padding: 12px 0;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--ink-muted);
+            margin-bottom: 6px;
+        }
+        .progress-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--navy);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        /* ──────────── SECTION HEADERS ──────────── */
+        .section-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 2px;
+            padding: 16px 0 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-header:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .section-num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--ink-muted);
+            letter-spacing: 0.05em;
+            padding-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .section-info h3 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .section-info p {
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        /* ──────────── QUESTION CARDS ──────────── */
+        .question-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin-bottom: 8px;
+            overflow: visible;
+            transition: border-color 0.3s;
+        }
+
+        .question-block.answered-risk {
+            border-color: var(--red-border);
+        }
+
+        .question-block:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .question-body {
+            padding: 16px;
+        }
+
+        .question-num-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .q-num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--ink-muted);
+            letter-spacing: 0.08em;
+        }
+
+        .q-ref {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--amber-mid);
+            letter-spacing: 0.06em;
+            border: 1px solid var(--amber-border);
+            background: var(--amber-bg);
+            padding: 1px 6px;
+            border-radius: 2px;
+            position: relative;
+            cursor: help;
+        }
+        /* Q-REF TOOLTIPS */
+        .q-ref .qref-tooltip {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            background: #1C1917;
+            color: rgba(255,255,255,0.9);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 11px;
+            line-height: 1.5;
+            letter-spacing: normal;
+            white-space: normal;
+            width: 260px;
+            z-index: 200;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .q-ref .qref-tooltip::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 20px;
+            border: 5px solid transparent;
+            border-bottom-color: #1C1917;
+        }
+        .q-ref:hover .qref-tooltip,
+        .q-ref:focus .qref-tooltip {
+            display: block;
+        }
+
+        .question-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.45;
+            margin-bottom: 6px;
+        }
+
+        .question-hint {
+            font-size: 12px;
+            color: var(--ink-muted);
+            line-height: 1.5;
+        }
+
+        /* COLLAPSIBLE HINTS */
+        .question-hint.collapsible {
+            display: none;
+        }
+        .hint-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--navy);
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: 'IBM Plex Sans', sans-serif;
+            padding: 4px 0;
+            font-weight: 500;
+        }
+        .hint-toggle:hover {
+            color: var(--navy-mid);
+        }
+        .hint-toggle .hint-arrow {
+            font-size: 10px;
+            transition: transform 0.2s;
+        }
+        .hint-toggle.open .hint-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* RISK MICRO-FEEDBACK */
+        .risk-micro-feedback {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            padding: 6px 10px;
+            background: var(--red-bg);
+            border: 1px solid var(--red-border);
+            border-radius: 3px;
+            font-size: 11px;
+            color: var(--red-deep);
+            font-weight: 500;
+            animation: fadeInFeedback 0.3s ease;
+        }
+        .risk-micro-feedback.visible {
+            display: flex;
+        }
+        @keyframes fadeInFeedback {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: #FAFAF8;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .answer-label {
+            font-size: 12px;
+            color: var(--ink-muted);
+            margin-right: 4px;
+        }
+
+        /* ──────────── ANSWER BUTTONS ──────────── */
+        .answer-btn-group {
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .answer-btn {
+            padding: 7px 16px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            border: none;
+            background: var(--surface);
+            color: var(--ink-muted);
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .answer-btn:not(:last-child) {
+            border-right: 1px solid var(--border);
+        }
+
+        .answer-btn.active-yes {
+            background: var(--navy);
+            color: white;
+        }
+
+        .answer-btn.active-no {
+            background: var(--navy);
+            color: white;
+        }
+
+        .answer-btn.risk-active {
+            background: var(--red-mid);
+            color: white;
+        }
+
+        /* ──────────── CALCULATE BUTTON ──────────── */
+        .calculate-section {
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .calculate-btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--navy);
+            color: white;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.2s, opacity 0.2s;
+        }
+
+        .calculate-btn:hover:not(:disabled) {
+            background: var(--navy-mid);
+        }
+
+        .calculate-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .calculate-note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .calculate-unanswered {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--amber-mid);
+            font-weight: 500;
+        }
+
+        /* ──────────── STICKY CTA ──────────── */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--navy);
+            padding: 12px 20px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+            animation: slideUp 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .sticky-cta-inner {
+            max-width: 560px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .sticky-cta-text {
+            font-size: 13px;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.4;
+        }
+        .sticky-cta-text strong {
+            color: #FCA5A5;
+        }
+        .sticky-cta-btn {
+            flex-shrink: 0;
+            padding: 10px 20px;
+            background: #D4A820;
+            color: var(--navy);
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+        .sticky-cta-btn:hover {
+            background: #E5BD3A;
+        }
+
+        /* ──────────── RESULTS SECTION ──────────── */
+        #results-section {
+            display: none;
+            margin-top: 36px;
+        }
+
+        .results-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .results-divider-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .results-divider-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+        }
+
+        /* ──────────── RISK VERDICT ──────────── */
+        .risk-verdict {
+            border: 2px solid var(--navy);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .risk-verdict-header {
+            background: var(--navy);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .risk-verdict-header-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+        }
+
+        .risk-verdict-header-ref {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .risk-verdict-body {
+            padding: 24px 20px;
+            background: var(--surface);
+        }
+
+        .risk-level-word {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .risk-level-word.nivel-bajo    { color: var(--green-deep); }
+        .risk-level-word.nivel-moderado { color: var(--amber-mid); }
+        .risk-level-word.nivel-alto    { color: #C2410C; }
+        .risk-level-word.nivel-critico { color: var(--red-mid); }
+
+        .risk-tagline {
+            font-size: 15px;
+            color: var(--ink-light);
+            line-height: 1.45;
+            margin-bottom: 16px;
+        }
+
+        .risk-score-bar-wrap {
+            margin-top: 16px;
+        }
+
+        .risk-score-bar-labels {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--ink-muted);
+            margin-bottom: 6px;
+            letter-spacing: 0.06em;
+        }
+
+        .risk-score-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .risk-score-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        .fill-bajo    { background: #22C55E; }
+        .fill-moderado { background: #F59E0B; }
+        .fill-alto    { background: #EA580C; }
+        .fill-critico { background: var(--red-mid); }
+
+        .risk-areas-count {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .risk-areas-count strong {
+            color: var(--ink);
+        }
+
+        /* PRIVACY REASSURANCE IN RESULTS */
+        .results-privacy-note {
+            margin-top: 12px;
+            padding: 8px 12px;
+            background: var(--navy-light);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--navy);
+        }
+
+        /* ──────────── BREAKDOWN GRID ──────────── */
+        .breakdown-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .breakdown-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 14px;
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 3px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .breakdown-item.at-risk {
+            background: var(--red-bg);
+            border-color: var(--red-border);
+        }
+
+        .breakdown-item.compliant {
+            background: var(--green-bg);
+            border-color: var(--green-border);
+        }
+
+        .breakdown-item-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .at-risk .breakdown-item-dot { background: var(--red-mid); }
+        .compliant .breakdown-item-dot { background: #22C55E; }
+
+        .breakdown-item-name {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        .breakdown-item-status {
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .at-risk .breakdown-item-status { color: var(--red-deep); }
+        .compliant .breakdown-item-status { color: var(--green-deep); }
+
+        /* ──────────── SCENARIOS ──────────── */
+        .scenarios-intro {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 12px;
+        }
+
+        .scenario-card {
+            border-radius: 4px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .scenario-card-header {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scenario-card.sc-amber .scenario-card-header {
+            background: var(--amber-bg);
+            border-bottom: 1px solid var(--amber-border);
+        }
+
+        .scenario-card.sc-red .scenario-card-header {
+            background: var(--red-bg);
+            border-bottom: 1px solid var(--red-border);
+        }
+
+        .scenario-card.sc-navy .scenario-card-header {
+            background: var(--navy-light);
+            border-bottom: 1px solid #CADAE8;
+        }
+
+        .scenario-card.sc-amber { border: 1px solid var(--amber-border); }
+        .scenario-card.sc-red   { border: 1px solid var(--red-border); }
+        .scenario-card.sc-navy  { border: 1px solid #CADAE8; }
+
+        .scenario-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .scenario-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .scenario-card.sc-amber .scenario-title { color: var(--amber-deep); }
+        .scenario-card.sc-red   .scenario-title { color: var(--red-deep); }
+        .scenario-card.sc-navy  .scenario-title { color: var(--navy); }
+
+        .scenario-card-body {
+            padding: 16px;
+            background: var(--surface);
+        }
+
+        .scenario-card-body p {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: var(--ink-light);
+            margin-bottom: 10px;
+        }
+
+        .scenario-card-body p:last-child { margin-bottom: 0; }
+
+        .scenario-card-body strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .scenario-consequence {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: var(--paper);
+            border-left: 3px solid;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .sc-amber .scenario-consequence { border-color: #D97706; color: var(--amber-deep); }
+        .sc-red   .scenario-consequence { border-color: var(--red-mid); color: var(--red-deep); }
+        .sc-navy  .scenario-consequence { border-color: var(--navy); color: var(--navy-mid); }
+
+        /* ──────────── FINE REFERENCE ──────────── */
+        .fine-ref-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .fine-ref-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 14px;
+        }
+
+        .fine-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-soft);
+            gap: 12px;
+        }
+
+        .fine-row:last-child { border-bottom: none; }
+
+        .fine-label {
+            font-size: 13px;
+            color: var(--ink-light);
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .fine-amount {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--red-deep);
+            white-space: nowrap;
+        }
+
+        .fine-source {
+            margin-top: 12px;
+            font-size: 11px;
+            color: var(--ink-muted);
+            font-style: italic;
+        }
+
+        /* ──────────── FORM SECTION ──────────── */
+        .form-section {
+            margin-top: 28px;
+        }
+
+        .form-section-header {
+            background: var(--navy);
+            padding: 20px;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .form-section-eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .form-section-title {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 22px;
+            color: white;
+            font-weight: 400;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .form-section-desc {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.5;
+        }
+
+        .form-section-body {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            padding: 24px 20px;
+        }
+
+        .form-gift {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px;
+            background: var(--green-bg);
+            border: 1px solid var(--green-border);
+            border-radius: 3px;
+            margin-bottom: 22px;
+        }
+
+        .form-gift-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+
+        .form-gift-text strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 3px;
+        }
+
+        .form-gift-text span {
+            font-size: 12.5px;
+            color: var(--ink-muted);
+            line-height: 1.45;
+        }
+
+        .form-field {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 14px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 14px;
+            color: var(--ink);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .form-input:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(26,39,68,0.08);
+        }
+
+        .form-input::placeholder { color: var(--ink-muted); }
+
+        .form-field-hint {
+            font-size: 11px;
+            color: var(--ink-muted);
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        /* MATRÍCULA FIELD IN FORM */
+        .matricula-options {
+            display: flex;
+            gap: 8px;
+        }
+        .matricula-option {
+            flex: 1;
+            padding: 10px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            background: var(--paper);
+            text-align: center;
+            transition: border-color 0.15s, background 0.15s;
+            font-size: 12px;
+            color: var(--ink-light);
+            font-weight: 500;
+        }
+        .matricula-option:hover {
+            border-color: var(--navy);
+            background: white;
+        }
+        .matricula-option.selected {
+            border-color: var(--navy);
+            background: white;
+            color: var(--navy);
+            font-weight: 600;
+        }
+        .matricula-option input[type="radio"] {
+            display: none;
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            background: var(--navy);
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .form-submit:hover { background: var(--navy-mid); }
+
+        .form-trust {
+            margin-top: 12px;
+            font-size: 11.5px;
+            color: var(--ink-muted);
+            text-align: center;
+            line-height: 1.5;
+        }
+        .form-trust a {
+            color: var(--ink-muted);
+            text-decoration: underline;
+        }
+
+        .form-privacy-lock {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--ink-muted);
+        }
+
+        /* ──────────── THANK YOU STATE ──────────── */
+        #thankyou-section {
+            display: none;
+            margin-top: 36px;
+        }
+
+        .thankyou-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .thankyou-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .thankyou-title {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 24px;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .thankyou-desc {
+            font-size: 14px;
+            color: var(--ink-light);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .thankyou-wa-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: #25D366;
+            color: white;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: background 0.2s;
+        }
+
+        .thankyou-wa-btn:hover { background: #128C7E; }
+
+        .thankyou-wa-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .thankyou-sub {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .thankyou-risk-reminder {
+            margin-top: 20px;
+            padding: 14px;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            font-size: 13px;
+            color: var(--ink-light);
+            text-align: left;
+            line-height: 1.55;
+        }
+
+        /* IMMEDIATE ACTIONS */
+        .immediate-actions {
+            margin-top: 20px;
+            padding: 18px;
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            border-left: 4px solid #D97706;
+            border-radius: 3px;
+            text-align: left;
+        }
+        .immediate-actions-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--amber-deep);
+            margin-bottom: 10px;
+        }
+        .immediate-actions-list {
+            list-style: none;
+        }
+        .immediate-actions-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--ink-light);
+            line-height: 1.55;
+            margin-bottom: 8px;
+        }
+        .immediate-actions-list li:last-child { margin-bottom: 0; }
+        .immediate-actions-list li .ia-num {
+            flex-shrink: 0;
+            width: 20px; height: 20px;
+            background: var(--amber-deep);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-top: 1px;
+        }
+
+        .thankyou-next {
+            margin-top: 20px;
+            padding: 16px 18px;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--gold);
+            border-radius: 3px;
+            text-align: left;
+        }
+        .thankyou-next-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+        .thankyou-next-text {
+            font-size: 13px;
+            color: var(--ink-light);
+            line-height: 1.55;
+        }
+
+        /* SHARE / VIRALITY BUTTON */
+        .thankyou-share {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .thankyou-share-text {
+            font-size: 13px;
+            color: var(--ink-muted);
+            margin-bottom: 10px;
+        }
+        .thankyou-share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--navy-light);
+            color: var(--navy);
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 3px;
+            border: 1px solid #CADAE8;
+            transition: background 0.2s;
+        }
+        .thankyou-share-btn:hover {
+            background: #DCE7F5;
+        }
+
+        /* ──────────── PERSONAL LIABILITY CALLOUT ──────────── */
+        .liability-callout {
+            background: var(--navy);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .liability-callout-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: var(--red-mid);
+        }
+
+        .liability-callout-top-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .liability-callout-top-ref {
+            margin-left: auto;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .liability-callout-body {
+            padding: 20px;
+        }
+
+        .liability-callout-body p {
+            font-size: 14px;
+            line-height: 1.65;
+            color: rgba(255,255,255,0.82);
+            margin-bottom: 12px;
+        }
+
+        .liability-callout-body p:last-child { margin-bottom: 0; }
+
+        .liability-callout-body strong {
+            color: #FFFFFF;
+        }
+
+        .liability-callout-body .legal-quote {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-style: italic;
+            font-size: 15px;
+            color: rgba(255,255,255,0.7);
+            border-left: 3px solid rgba(255,255,255,0.2);
+            padding-left: 14px;
+            margin: 14px 0;
+            line-height: 1.55;
+        }
+
+        /* ──────────── PERSONAL LIABILITY RESULT CARD ──────────── */
+        .personal-liability-card {
+            background: var(--red-bg);
+            border: 2px solid var(--red-border);
+            border-left: 4px solid var(--red-mid);
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .pl-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .pl-icon { font-size: 20px; flex-shrink: 0; }
+        .pl-title {
+            font-size: 13px; font-weight: 700;
+            color: var(--red-deep); letter-spacing: 0.04em; text-transform: uppercase;
+        }
+        .pl-law-ref {
+            margin-left: auto;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px; color: var(--red-mid);
+            border: 1px solid var(--red-border);
+            padding: 2px 8px; border-radius: 2px; white-space: nowrap;
+        }
+        .pl-body { font-size: 14px; color: var(--red-deep); line-height: 1.65; }
+        .pl-body strong { color: var(--red-mid); font-weight: 700; }
+        .pl-implications { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+        .pl-implication-row {
+            display: flex; gap: 10px; align-items: flex-start;
+            padding: 9px 12px; background: white;
+            border: 1px solid var(--red-border); border-radius: 3px;
+        }
+        .pl-implication-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red-mid); flex-shrink: 0; margin-top: 6px; }
+        .pl-implication-text { font-size: 13px; color: var(--red-deep); line-height: 1.5; }
+
+        /* ──────────── VISION CARD ──────────── */
+        .vision-card {
+            background: var(--green-bg); border: 1px solid var(--green-border);
+            border-left: 4px solid #16A34A; border-radius: 4px;
+            padding: 22px 20px; margin-bottom: 16px;
+        }
+        .vision-card-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-deep); margin-bottom: 10px; }
+        .vision-card-title { font-family: 'DM Serif Display', Georgia, serif; font-size: 19px; color: var(--green-deep); margin-bottom: 14px; line-height: 1.3; }
+        .vision-items { display: flex; flex-direction: column; gap: 9px; }
+        .vision-item { display: flex; align-items: flex-start; gap: 10px; }
+        .vision-item-check { width: 18px; height: 18px; background: #16A34A; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+        .vision-item-check::after { content: ''; width: 4px; height: 8px; border-right: 2px solid white; border-bottom: 2px solid white; transform: rotate(45deg) translate(-1px, -1px); }
+        .vision-item-text { font-size: 13.5px; color: var(--green-deep); line-height: 1.45; }
+        .vision-item-text strong { font-weight: 600; }
+
+        /* ──────────── REPUTATION CARD ──────────── */
+        .reputation-card {
+            background: var(--navy); border-radius: 4px; overflow: hidden; margin-bottom: 24px; position: relative;
+        }
+        .reputation-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(--red-mid), #DC2626, var(--red-mid)); }
+        .reputation-card-inner { padding: 28px 24px 24px; }
+        .reputation-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 18px; }
+        .reputation-headline { font-family: 'DM Serif Display', Georgia, serif; font-size: 24px; font-weight: 400; line-height: 1.25; color: #FFFFFF; margin-bottom: 20px; }
+        .reputation-headline em { font-style: italic; color: #FCA5A5; }
+        .reputation-body { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+        .reputation-body p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.72); }
+        .reputation-body strong { color: rgba(255,255,255,0.95); }
+        .reputation-pull-quote { border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 18px 0; margin: 6px 0 0; }
+        .reputation-pull-quote p { font-family: 'DM Serif Display', Georgia, serif; font-size: 17px; font-style: italic; line-height: 1.5; color: rgba(255,255,255,0.6); }
+        .reputation-pull-quote p strong { color: #FCA5A5; font-style: normal; }
+
+        /* ──────────── UTILITY ──────────── */
+        .hidden { display: none !important; }
+
+        @media (max-width: 400px) {
+            .doc-header h1 { font-size: 23px; }
+            .risk-level-word { font-size: 40px; }
+            .breakdown-grid { grid-template-columns: 1fr; }
+            .matricula-options { flex-direction: column; }
+            .sticky-cta-inner { flex-direction: column; text-align: center; }
+        }
+
+        /* ──────────── FOOTER ──────────── */
+        .doc-footer {
+            max-width: 560px;
+            margin: 40px auto 0;
+            padding: 20px 20px 48px;
+            border-top: 1px solid var(--border);
+        }
+        .doc-footer p {
+            font-size: 11px;
+            color: var(--ink-muted);
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DOCUMENT HEADER -->
+    <header class="doc-header">
+        <div class="doc-header-stripe"></div>
+        <div class="doc-header-inner">
+            <div class="doc-label">
+                <span class="doc-logo"><span>EKO</span>LE</span>
+                <div class="doc-divider-line"></div>
+                <span class="doc-type">Diagnóstico Institucional</span>
+            </div>
+            <h1>¿Cuál es el nivel de exposición legal de <em>su institución</em> — y el suyo como director?</h1>
+            <p class="doc-subtitle">Evaluación de 8 áreas de cumplimiento. Resultados basados en legislación federal vigente. La responsabilidad no recae solo en el colegio.</p>
+
+            <!-- SOCIAL PROOF -->
+            <div class="social-proof-counter">
+                <span class="counter-dot"></span>
+                <span>Herramienta de evaluación confidencial</span>
+            </div>
+
+            <div class="doc-ref-badges">
+                <span class="doc-ref-badge" tabindex="0">LFPDPPP
+                    <span class="badge-tooltip">Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Regula cómo los colegios deben manejar información de alumnos y padres.</span>
+                </span>
+                <span class="doc-ref-badge" tabindex="0">Derechos ARCO
+                    <span class="badge-tooltip">Derechos de Acceso, Rectificación, Cancelación y Oposición. Permiten a los padres exigir al colegio la entrega, corrección o eliminación de datos de sus hijos en cualquier momento.</span>
+                </span>
+                <span class="doc-ref-badge" tabindex="0">NOM-081-SEMARNAT-1994
+                    <span class="badge-tooltip">Norma Oficial Mexicana que establece los límites máximos de emisión de ruido en fuentes fijas. Límite: 55 dB en zonas residenciales.</span>
+                </span>
+                <span class="doc-ref-badge" tabindex="0">DOF vigente 2025
+                    <span class="badge-tooltip">Diario Oficial de la Federación. Publicación oficial del gobierno mexicano donde se publican leyes, normas y disposiciones vigentes.</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <div class="alert-banner">
+        <div class="alert-banner-inner">
+            <p><strong>Código Civil Federal, Art. 1920: cuando un menor está bajo la vigilancia de un director de colegio, la responsabilidad civil se transfiere del padre al director.</strong> Usted asume esa responsabilidad personalmente — no solo la institución.</p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- PERSONAL LIABILITY CALLOUT -->
+        <div class="liability-callout">
+            <div class="liability-callout-top">
+                <span class="liability-callout-top-label">Lo que muchos directores no saben</span>
+                <span class="liability-callout-top-ref">CCF Art. 1920 · CPF Art. 335</span>
+            </div>
+            <div class="liability-callout-body">
+                <p>Cuando un menor está bajo la vigilancia del colegio, la ley transfiere la responsabilidad civil <strong>al director personalmente</strong>. No al colegio como entidad — a usted como individuo.</p>
+                <p class="legal-quote">"Cesa la responsabilidad de los padres cuando los menores ejecuten los actos encontrándose bajo la vigilancia y autoridad de otras personas, como directores de colegios… pues entonces <strong>esas personas asumirán la responsabilidad</strong>."<br>— Código Civil Federal, Art. 1920</p>
+                <p>Esto significa que ante un incidente en la salida escolar, un padre puede demandar tanto al colegio como a <strong>usted en lo personal</strong>. Y si un maestro suyo comete una omisión — entregar un menor a la persona equivocada, no atender a un alumno lesionado — el colegio responde, pero también puede repetir la acción <strong>contra ese maestro o empleado directamente</strong>.</p>
+                <p>En 2025, un tribunal en Baja California condenó a un maestro a prisión personal por no llevar a urgencias a un alumno que se golpeó en clase. La institución no absorbió la responsabilidad. <strong>El maestro respondió con su libertad.</strong></p>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p>Responda con base en la situación real de su colegio hoy. No lo que planea hacer — lo que efectivamente tiene documentado y en operación.</p>
+            <p class="honesty-note">Sus respuestas no se almacenan ni se comparten. Este diagnóstico es solo para usted.</p>
+            <p class="time-indicator">⏱ Resultados en 90 segundos</p>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-wrap" id="progress-wrap">
+            <div class="progress-label">
+                <span>Progreso del diagnóstico</span>
+                <span id="progress-count">0 de 8 respondidas</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- ========== ÁREA 1: DOCUMENTACIÓN ========== -->
+        <div class="section-header">
+            <span class="section-num">ÁREA 01</span>
+            <div class="section-info">
+                <h3>Documentación legal</h3>
+                <p>Avisos de privacidad y consentimientos</p>
+            </div>
+        </div>
+
+        <div class="question-block" id="qblock-q1">
+            <div class="question-body">
+                <div class="question-num-row">
+                    <span class="q-num">01 / 08</span>
+                    <span class="q-ref" tabindex="0">LFPDPPP Art. 15–16
+                        <span class="qref-tooltip">Artículos que obligan a los responsables de datos (como colegios) a tener un aviso de privacidad disponible y actualizado al momento de recabar datos personales.</span>
+                    </span>
+                </div>
+                <div class="question-text">¿Tienen aviso de privacidad visible en la entrada del colegio y en sus documentos de inscripción?</div>
+                <div class="question-hint">Debe informar qué datos recaban, para qué los usan, y cómo el titular puede ejercer sus derechos.</div>
+                <div class="risk-micro-feedback" id="feedback-q1">⚠ Esta área genera exposición personal para el director</div>
+            </div>
+            <div class="question-footer">
+                <span class="answer-label">Respuesta:</span>
+                <div class="answer-btn-group" id="grp-q1">
+                    <button class="answer-btn" id="btn-q1-si" onclick="setAnswer('q1','si')">SÍ</button>
+                    <button class="answer-btn" id="btn-q1-no" onclick="setAnswer('q1','no')">NO</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block" id="qblock-q2">
+            <div class="question-body">
+                <div class="question-num-row">
+                    <span class="q-num">02 / 08</span>
+                    <span class="q-ref" tabindex="0">LFPDPPP Art. 9 (sensibles)
+                        <span class="qref-tooltip">Los datos de menores de edad se consideran sensibles. Requieren consentimiento expreso y por escrito de los padres o tutores para cualquier uso, incluidas fotografías.</span>
+                    </span>
+                </div>
+                <div class="question-text">¿Cuentan con autorización firmada de los padres para usar imágenes de los alumnos?</div>
+                <div class="question-hint">Fotos para anuario, redes sociales, videos de eventos y material de comunicación del colegio.</div>
+                <div class="risk-micro-feedback" id="feedback-q2">⚠ El uso de imágenes de menores sin consentimiento expreso es una infracción grave</div>
+            </div>
+            <div class="question-footer">
+                <span class="answer-label">Respuesta:</span>
+                <div class="answer-btn-group" id="grp-q2">
+                    <button class="answer-btn" id="btn-q2-si" onclick="setAnswer('q2','si')">SÍ</button>
+                    <button class="answer-btn" id="btn-q2-no" onclick="setAnswer('q2','no')">NO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ÁREA 2: OPERACIÓN DE SALIDA ========== -->
+        <div class="section-header">
+            <span class="section-num">ÁREA 02</span>
+            <div class="section-info">
+                <h3>Operación de salida escolar</h3>
+                <p>Registro y control de entregas</p>
+            </div>
+        </div>
+
+        <div class="question-block" id="qblock-q3">
+            <div class="question-body">
+                <div class="question-num-row">
+                    <span class="q-num">03 / 08</span>
+                    <span class="q-ref" tabindex="0">CCF Art. 1920 · LFPDPPP Art. 35
+                        <span class="qref-tooltip">Art. 1920: la responsabilidad civil recae personalmente en el director mientras el menor está bajo su vigilancia. Art. 35: los derechos ARCO permiten al padre exigir registros formales.</span>
+                    </span>
+                </div>
+                <div class="question-text">¿Tienen registro formal de quién recogió a cada alumno, con hora exacta y nombre del responsable del colegio que autorizó la entrega?</div>
+                <button class="hint-toggle" onclick="toggleHint(this)">¿Por qué importa? <span class="hint-arrow">▼</span></button>
+                <div class="question-hint collapsible">Haga el ejercicio: ¿puede abrir ahora mismo el registro del martes pasado y decirme quién recogió al alumno Pérez a las 2:47 pm? ¿Y el del 15 de noviembre? No vale la memoria del personal ni un chat de WhatsApp — los mensajes se borran, se editan, y no identifican quién del colegio validó la entrega. Si un padre ejerce sus derechos ARCO y le exige formalmente ese registro, usted tiene 20 días hábiles para entregarlo. Si lo tiene pero desordenado: multas que inician en 100 UMAs y posibles clausuras temporales avaladas por la nueva Secretaría Anticorrupción (órgano que absorbió las facultades del extinto INAI) — un costo operativo devastador. Y si responde que no lo tiene: acaba de entregarle al abogado del padre la evidencia de que su colegio opera sin control formal de entrega de menores. Con esa admisión en mano, el siguiente paso ya no es ARCO — es una demanda civil bajo el Art. 1920, directa al patrimonio personal del director.</div>
+                <div class="risk-micro-feedback" id="feedback-q3">⚠ Sin registro = sin defensa ante demanda civil al patrimonio personal</div>
+            </div>
+            <div class="question-footer">
+                <span class="answer-label">Respuesta:</span>
+                <div class="answer-btn-group" id="grp-q3">
+                    <button class="answer-btn" id="btn-q3-si" onclick="setAnswer('q3','si')">SÍ</button>
+                    <button class="answer-btn" id="btn-q3-no" onclick="setAnswer('q3','no')">NO</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block" id="qblock-q4">
+            <div class="question-body">
+                <div class="question-num-row">
+                    <span class="q-num">04 / 08</span>
+                    <span class="q-ref" tabindex="0">LFPDPPP Art. 7 y 9 — datos de menores
+                        <span class="qref-tooltip">Artículos que exigen que los datos personales se traten con las medidas de seguridad adecuadas. WhatsApp en teléfonos personales no cumple con estos requisitos.</span>
+                    </span>
+                </div>
+                <div class="question-text">¿Usan WhatsApp para coordinar la salida o manejar información de alumnos?</div>
+                <button class="hint-toggle" onclick="toggleHint(this)">¿Por qué importa? <span class="hint-arrow">▼</span></button>
+                <div class="question-hint collapsible">En el momento en que un nombre de alumno llega a un teléfono personal, el colegio pierde el control de ese dato para siempre. No importa si es un grupo o un chat directo: cualquier maestro puede reenviar esa información con un dedo, perder el teléfono, o que se lo roben. El colegio no puede revocar ese acceso, no sabe a cuántos teléfonos llegó, y no puede probar que tomó medidas para protegerlo.</div>
+                <div class="risk-micro-feedback" id="feedback-q4">⚠ WhatsApp = datos de menores sin control en dispositivos de terceros</div>
+            </div>
+            <div class="question-footer">
+                <span class="answer-label">Respuesta:</span>
+                <div class="answer-btn-group" id="grp-q4">
+                    <button class="answer-btn" id="btn-q4-si" onclick="setAnswer('q4','si')">SÍ</button>
+                    <button class="answer-btn" id="btn-q4-no" onclick="setAnswer('q4','no')">NO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ÁREA 3: CONTROL DE ACCESOS ========== -->
+        <div class="section-header">
+            <span class="section-num">ÁREA 03</span>
+            <div class="section-info">
+                <h3>Control de información y protocolos</h3>
+                <p>Acceso a datos de alumnos y casos especiales</p>
+            </div>
+        </div>
+
+        <div class="question-block" id="qblock-q5">
+            <div class="question-body">
+                <div class="question-num-row">
+                    <span class="q-num">05 / 08</span>
+                    <span class="q-ref" tabindex="0">LFPDPPP Art. 19 (medidas de seguridad)
+                        <span class="qref-tooltip">Obliga a implementar medidas de seguridad administrativas, físicas y técnicas para proteger datos personales contra daño, pérdida, alteración o acceso no autorizado.</span>
+                    </span>
+                </div>
+                <div class="question-text">¿Pueden identificar hoy quién tiene acceso a las listas y expedientes de sus alumnos — incluyendo personal que ya no trabaja en el colegio?</div>
+                <div class="question-hint">Exmaestros con listas impresas, grupos de WhatsApp con datos de alumnos de ciclos anteriores, hojas de Excel enviadas por correo. La ley exige saber quién tiene sus datos y poder cancelar ese acceso.</div>
+                <div class="risk-micro-feedback" id="feedback-q5">⚠ Sin control de acceso, ex-empleados conservan datos de sus alumnos</div>
+            </div>
+            <div class="question-footer">
+                <span class="answer-label">Respuesta:</span>
+                <div class="answer-btn-group" id="grp-q5">
+                    <button class="answer-btn" id="btn-q5-si" onclick="setAnswer('q5','si')">SÍ</button>
+                    <button class="answer-btn" id="btn-q5-no" onclick="setAnswer('q5','no')">NO</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block" id="qblock-q6">
+            <div class="question-body">
+                <div class="question-num-row">
+                    <span class="q-num">06 / 08</span>
+                    <span class="q-ref" tabindex="0">Protocolo de responsabilidad civil
+                        <span class="qref-tooltip">Un protocolo documentado protege legalmente al colegio y al director ante situaciones de custodia, restricciones o emergencias. Sin él, la prueba de diligencia es imposible.</span>
+                    </span>
+                </div>
+                <div class="question-text">¿Tienen protocolo documentado para custodias legales, restricciones de entrega o persona no registrada?</div>
+                <div class="question-hint">Un padre con orden de restricción, un menor con indicación médica, alguien que aparece sin estar en la lista.</div>
+                <div class="risk-micro-feedback" id="feedback-q6">⚠ Sin protocolo documentado, el maestro queda expuesto penalmente</div>
+            </div>
+            <div class="question-footer">
+                <span class="answer-label">Respuesta:</span>
+                <div class="answer-btn-group" id="grp-q6">
+                    <button class="answer-btn" id="btn-q6-si" onclick="setAnswer('q6','si')">SÍ</button>
+                    <button class="answer-btn" id="btn-q6-no" onclick="setAnswer('q6','no')">NO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ÁREA 4: RIESGO AMBIENTAL ========== -->
+        <div class="section-header">
+            <span class="section-num">ÁREA 04</span>
+            <div class="section-info">
+                <h3>Riesgo ambiental por ruido</h3>
+                <p>NOM-081-SEMARNAT-1994</p>
+            </div>
+        </div>
+
+        <div class="question-block" id="qblock-q7">
+            <div class="question-body">
+                <div class="question-num-row">
+                    <span class="q-num">07 / 08</span>
+                    <span class="q-ref" tabindex="0">NOM-081-SEMARNAT-1994
+                        <span class="qref-tooltip">Norma que fija el límite de 55 dB para fuentes fijas en zonas residenciales. Un altavoz escolar supera ese límite fácilmente. Una sola denuncia vecinal activa inspección con sonómetro.</span>
+                    </span>
+                </div>
+                <div class="question-text">¿Usan altavoz o megáfono para llamar a los alumnos durante la salida?</div>
+                <button class="hint-toggle" onclick="toggleHint(this)">¿Por qué importa? <span class="hint-arrow">▼</span></button>
+                <div class="question-hint collapsible">Dos problemas simultáneos: la NOM-081 fija 55 dB en zonas residenciales y una denuncia activa inspección. Pero el altavoz también significa que no hay ningún proceso de entrega — y sin proceso no hay registro, y sin registro el colegio no puede defenderse ante ninguna demanda.</div>
+                <div class="risk-micro-feedback" id="feedback-q7">⚠ Altavoz = doble exposición: multa por ruido + cero registro de entrega</div>
+            </div>
+            <div class="question-footer">
+                <span class="answer-label">Respuesta:</span>
+                <div class="answer-btn-group" id="grp-q7">
+                    <button class="answer-btn" id="btn-q7-si" onclick="setAnswer('q7','si')">SÍ</button>
+                    <button class="answer-btn" id="btn-q7-no" onclick="setAnswer('q7','no')">NO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q8: CONDITIONAL — only visible if Q7 = SÍ -->
+        <div class="question-block" id="qblock-q8" style="display:none;">
+            <div class="question-body">
+                <div class="question-num-row">
+                    <span class="q-num">08 / 08</span>
+                    <span class="q-ref" tabindex="0">NOM-081 / Antecedente formal
+                        <span class="qref-tooltip">Un antecedente documentado de queja por ruido significa que la siguiente queja puede generar sanción directa sin nueva medición. El historial no desaparece.</span>
+                    </span>
+                </div>
+                <div class="question-text">¿Han recibido alguna queja formal de vecinos o autoridades por ruido en los últimos 24 meses?</div>
+                <div class="question-hint">Una queja documentada establece antecedente. La segunda queja no requiere nueva medición: el historial es suficiente para imponer sanción.</div>
+                <div class="risk-micro-feedback" id="feedback-q8">⚠ Un antecedente activo convierte la siguiente queja en sanción inmediata</div>
+            </div>
+            <div class="question-footer">
+                <span class="answer-label">Respuesta:</span>
+                <div class="answer-btn-group" id="grp-q8">
+                    <button class="answer-btn" id="btn-q8-si" onclick="setAnswer('q8','si')">SÍ</button>
+                    <button class="answer-btn" id="btn-q8-no" onclick="setAnswer('q8','no')">NO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CALCULATE -->
+        <div class="calculate-section">
+            <button class="calculate-btn" id="calculate-btn" onclick="calcular()" disabled>Generar diagnóstico →</button>
+            <p class="calculate-note">Sus respuestas no se registran. El diagnóstico se genera en su dispositivo.</p>
+            <p class="calculate-unanswered" id="calc-unanswered">Responda las 8 preguntas para generar su diagnóstico</p>
+        </div>
+
+        <!-- ========== RESULTS SECTION ========== -->
+        <div id="results-section">
+
+            <div class="results-divider">
+                <div class="results-divider-line"></div>
+                <span class="results-divider-label">Resultado del diagnóstico</span>
+                <div class="results-divider-line"></div>
+            </div>
+
+            <!-- RISK VERDICT -->
+            <div class="risk-verdict">
+                <div class="risk-verdict-header">
+                    <span class="risk-verdict-header-label">Nivel de exposición legal</span>
+                    <span class="risk-verdict-header-ref" id="verdict-date"></span>
+                </div>
+                <div class="risk-verdict-body">
+                    <div class="risk-level-word" id="risk-word">—</div>
+                    <div class="risk-tagline" id="risk-tagline">—</div>
+
+                    <div class="risk-score-bar-wrap">
+                        <div class="risk-score-bar-labels">
+                            <span>BAJO</span>
+                            <span>MODERADO</span>
+                            <span>ALTO</span>
+                            <span>CRÍTICO</span>
+                        </div>
+                        <div class="risk-score-bar">
+                            <div class="risk-score-fill" id="risk-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="risk-areas-count" id="risk-areas-count"></div>
+
+                    <div class="results-privacy-note">
+                        🔒 Este resultado se calculó en su dispositivo. No almacenamos sus respuestas ni su puntuación.
+                    </div>
+                </div>
+            </div>
+
+            <!-- PERSONAL LIABILITY CARD -->
+            <div class="personal-liability-card" id="pl-card">
+                <div class="pl-header">
+                    <span class="pl-icon">⚠</span>
+                    <span class="pl-title">Implicación personal del director</span>
+                    <span class="pl-law-ref">CCF Art. 1920</span>
+                </div>
+                <div class="pl-body" id="pl-body">—</div>
+                <div class="pl-implications" id="pl-implications"></div>
+            </div>
+
+            <!-- BREAKDOWN -->
+            <div class="breakdown-card">
+                <div class="breakdown-title">Detalle por área</div>
+                <div class="breakdown-grid" id="breakdown-grid"></div>
+            </div>
+
+            <!-- SCENARIOS -->
+            <div id="scenarios-section">
+                <p class="scenarios-intro">Escenarios con base en sus respuestas</p>
+                <div id="scenarios-container"></div>
+            </div>
+
+            <!-- FINE REFERENCE -->
+            <div class="fine-ref-card" id="fine-ref-card">
+                <div class="fine-ref-title">Referencia de sanciones — legislación vigente</div>
+                <div id="fine-ref-rows"></div>
+                <p class="fine-source">Fuentes: LFPDPPP (DOF), NOM-081-SEMARNAT-1994, UMA 2025. Las sanciones son independientes entre sí y pueden acumularse. No sustituye asesoría legal profesional.</p>
+            </div>
+
+            <!-- VISION CARD -->
+            <div class="vision-card" id="vision-card">
+                <div class="vision-card-eyebrow">Referencia de operación · Colegios con cumplimiento cerrado</div>
+                <div class="vision-card-title">Así opera un colegio que ya cerró estas brechas</div>
+                <div class="vision-items">
+                    <div class="vision-item">
+                        <div class="vision-item-check"></div>
+                        <div class="vision-item-text"><strong>Registro digital de cada entrega</strong> — nombre de quien recogió, hora, autorización verificada. Sin depender de la memoria del personal ni de chats de WhatsApp.</div>
+                    </div>
+                    <div class="vision-item">
+                        <div class="vision-item-check"></div>
+                        <div class="vision-item-text"><strong>Cero datos de alumnos en teléfonos personales</strong> — el personal opera con una herramienta del colegio, no con su número privado. La información no sale del entorno institucional.</div>
+                    </div>
+                    <div class="vision-item">
+                        <div class="vision-item-check"></div>
+                        <div class="vision-item-text"><strong>Proceso silencioso y documentado</strong> — sin altavoz, sin llamadas a gritos. Cada entrega queda registrada con timestamp. Si hay una reclamación, el director tiene evidencia lista en minutos.</div>
+                    </div>
+                    <div class="vision-item">
+                        <div class="vision-item-check"></div>
+                        <div class="vision-item-text"><strong>Aviso de privacidad actualizado y consentimientos firmados</strong> — si llega un ejercicio de derechos ARCO, el expediente se entrega en horas, no en semanas.</div>
+                    </div>
+                </div>
+                <p style="margin-top:16px; font-size:13px; color:var(--green-deep); font-style:italic; line-height:1.5;">Estos colegios no cambiaron sus protocolos a fuerza de abogados. Cambiaron la herramienta que usa su personal en la vialidad.</p>
+            </div>
+
+            <!-- REPUTATION CARD -->
+            <div class="reputation-card">
+                <div class="reputation-card-inner">
+                    <p class="reputation-eyebrow">El riesgo que no aparece en ningún expediente</p>
+                    <h2 class="reputation-headline">La multa se paga una vez.<br><em>La reputación no se recupera.</em></h2>
+                    <div class="reputation-body">
+                        <p>Un incidente en la salida escolar no termina cuando la autoridad cierra el expediente. Termina — o no termina — en los <strong>grupos de WhatsApp de sus padres.</strong></p>
+                        <p>Un padre le cuenta a otro. Una madre reenvía el mensaje. Alguien lo publica en el grupo de vecinos del fraccionamiento. En 48 horas, familias que aún no tienen hijos en edad escolar ya saben lo que pasó en su colegio. Familias que estaban evaluando opciones para el próximo ciclo lo descartan <strong>sin siquiera llamar.</strong></p>
+                        <p>No necesita una sentencia judicial para que el daño sea real. Necesita un solo incidente mal manejado — sin documentación, sin respuesta clara, sin poder demostrar que el colegio actuó con responsabilidad. <strong>El colegio que no puede probar que hizo bien las cosas queda, ante los ojos de las familias, como el colegio que las hizo mal.</strong></p>
+                        <p>Los colegios privados en México se construyen durante años, recomendación por recomendación, familia por familia. Un colegio de 200 alumnos que pierde 20 familias en un ciclo por un incidente evitable no solo pierde esa colegiatura — pierde las referencias que esas 20 familias ya no van a dar. Y eso no aparece en ningún expediente, en ninguna multa, en ningún estado de resultados. <strong>Aparece en la matrícula del siguiente agosto.</strong></p>
+                    </div>
+                    <div class="reputation-pull-quote">
+                        <p>Una familia que se va lleva su colegiatura.<br>Lleva sus referencias.<br><strong>Y lleva la historia que va a contar.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEAD CAPTURE FORM -->
+            <div class="form-section" id="form-section">
+                <div class="form-section-header">
+                    <p class="form-section-eyebrow">Material de cumplimiento</p>
+                    <p class="form-section-title" id="form-title">Reciba el Checklist de Cumplimiento para llevar con su abogado esta semana</p>
+                    <p class="form-section-desc">12 puntos de revisión basados en los criterios que usa la autoridad. Le ayuda a saber qué documentar primero para protegerse — como institución y como individuo.</p>
+                </div>
+                <div class="form-section-body">
+                    <div class="form-gift">
+                        <span class="form-gift-icon">📋</span>
+                        <div class="form-gift-text">
+                            <strong>Checklist de 12 puntos — LFPDPPP + Responsabilidad Operativa</strong>
+                            <span>Incluye los elementos que protegen tanto al colegio como al director personalmente. Listo para revisar con su abogado en 15 minutos.</span>
+                        </div>
+                    </div>
+
+                    <form id="capture-form" onsubmit="submitForm(event)">
+                        <div class="form-field">
+                            <label class="form-label" for="f-nombre">Su nombre</label>
+                            <input class="form-input" type="text" id="f-nombre" placeholder="Director(a) o nombre" autocomplete="given-name" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="f-colegio">Nombre del colegio</label>
+                            <input class="form-input" type="text" id="f-colegio" placeholder="Institución educativa" autocomplete="organization" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="f-whatsapp">WhatsApp (10 dígitos)</label>
+                            <input class="form-input" type="tel" id="f-whatsapp" placeholder="55 1234 5678" maxlength="12" inputmode="numeric" required>
+                            <p class="form-field-hint">Usamos WhatsApp únicamente para enviarle el checklist en PDF. Sin grupos, sin listas de difusión, sin llamadas.</p>
+                        </div>
+
+                        <!-- MATRÍCULA INLINE -->
+                        <div class="form-field">
+                            <label class="form-label">Matrícula aproximada</label>
+                            <div class="matricula-options">
+                                <label class="matricula-option" onclick="selectMatricula(this)">
+                                    <input type="radio" name="matricula" value="menos150" required>
+                                    &lt; 150 alumnos
+                                </label>
+                                <label class="matricula-option" onclick="selectMatricula(this)">
+                                    <input type="radio" name="matricula" value="150a350">
+                                    150–350
+                                </label>
+                                <label class="matricula-option" onclick="selectMatricula(this)">
+                                    <input type="radio" name="matricula" value="mas350">
+                                    350+
+                                </label>
+                            </div>
+                            <p class="form-field-hint">La LFPDPPP calibra las sanciones según el volumen de datos expuestos.</p>
+                        </div>
+
+                        <button type="submit" class="form-submit" id="form-submit-btn">Recibir el checklist de cumplimiento →</button>
+                    </form>
+
+                    <p class="form-trust">Sus datos se usan únicamente para enviarle el material. Sin spam, sin llamadas de ventas. Al enviar, acepta nuestro <a href="https://www.ekole.app/privacidad" target="_blank">Aviso de Privacidad</a>.</p>
+                    <p class="form-privacy-lock">🔒 Ekole cumple con la LFPDPPP — exigimos lo mismo que practicamos.</p>
+                </div>
+            </div>
+
+        </div><!-- /results-section -->
+
+        <!-- ========== THANK YOU STATE ========== -->
+        <div id="thankyou-section">
+            <div class="thankyou-card">
+                <div class="thankyou-icon">✓</div>
+                <div class="thankyou-title" id="ty-title">Recibido.</div>
+                <p class="thankyou-desc" id="ty-desc">Le enviamos el checklist por WhatsApp en los próximos minutos.</p>
+
+                <a href="#" id="ty-wa-link" class="thankyou-wa-btn" target="_blank">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    Abrir WhatsApp para recibir mi checklist ahora →
+                </a>
+                <p class="thankyou-sub">Esto abre un chat directo para enviarle el material de forma inmediata</p>
+
+                <div class="thankyou-risk-reminder" id="ty-risk-reminder"></div>
+
+                <!-- IMMEDIATE ACTIONS -->
+                <div class="immediate-actions" id="ty-actions">
+                    <p class="immediate-actions-label">Mientras llega su checklist — 2 acciones que puede hacer hoy</p>
+                    <ul class="immediate-actions-list">
+                        <li>
+                            <span class="ia-num">1</span>
+                            <span>Verifique si su aviso de privacidad está visible en la recepción del colegio y en los documentos de inscripción. Si no existe, su abogado puede redactar uno básico en una hora.</span>
+                        </li>
+                        <li>
+                            <span class="ia-num">2</span>
+                            <span>Pida al personal de vialidad que hoy, al final de la salida, anoten en una hoja el nombre de los últimos 10 alumnos entregados y quién los recogió. Ese papel ya es más defensa legal que no tener nada.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="thankyou-next" id="ty-next">
+                    <p class="thankyou-next-label">En las próximas 48 horas</p>
+                    <p class="thankyou-next-text" id="ty-next-text">Le enviaremos un análisis personalizado basado en su matrícula y las áreas de riesgo que identificó en esta evaluación — con los pasos concretos que otros colegios ya ejecutaron para cerrar esas brechas.</p>
+                </div>
+
+                <!-- SHARE / VIRALITY -->
+                <div class="thankyou-share">
+                    <p class="thankyou-share-text">¿Conoce a otro director que debería evaluar su colegio?</p>
+                    <a href="#" id="ty-share-link" class="thankyou-share-btn" target="_blank">
+                        📤 Compartir esta herramienta
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /container -->
+
+    <div class="doc-footer">
+        <p>Esta herramienta es orientativa y no sustituye asesoría legal profesional. Los rangos de multas corresponden a la legislación federal y local vigente a 2025. Elaborado por Ekole · <a href="https://www.ekole.app" style="color:var(--ink-muted); text-decoration:none;">www.ekole.app</a></p>
+    </div>
+
+    <!-- STICKY CTA -->
+    <div class="sticky-cta" id="sticky-cta">
+        <div class="sticky-cta-inner">
+            <div class="sticky-cta-text">📋 Su diagnóstico registró nivel <strong id="sticky-risk-level">—</strong>. Reciba el checklist de protección.</div>
+            <button class="sticky-cta-btn" onclick="scrollToForm()">Quiero recibirlo →</button>
+        </div>
+    </div>
+
+<script>
+    // ──────────────────────────────────────────────
+    //  STATE
+    // ──────────────────────────────────────────────
+    const INVERTED = { q4: true, q7: true, q8: true };
+
+    const answers = {};  // starts EMPTY — no pre-selection
+
+    const WEIGHTS = {
+        q1: 2, q2: 2, q3: 2, q4: 2,
+        q5: 1, q6: 1, q7: 2, q8: 2,
+    };
+    const MAX_SCORE = 14;
+
+    // Track which questions are visible (Q8 is conditional)
+    let q8Visible = false;
+
+    function getTotalRequired() {
+        return q8Visible ? 8 : 7;
+    }
+
+    function getAnsweredCount() {
+        let count = 0;
+        const required = q8Visible ? ['q1','q2','q3','q4','q5','q6','q7','q8'] : ['q1','q2','q3','q4','q5','q6','q7'];
+        required.forEach(q => { if (answers[q] !== undefined) count++; });
+        return count;
+    }
+
+    function isAtRisk(q) {
+        if (answers[q] === undefined) return false;
+        return INVERTED[q] ? answers[q] === 'si' : answers[q] === 'no';
+    }
+
+    function updateProgress() {
+        const total = getTotalRequired();
+        const answered = getAnsweredCount();
+        const pct = Math.round((answered / total) * 100);
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-count').textContent = answered + ' de ' + total + ' respondidas';
+
+        // Enable/disable calculate button
+        const btn = document.getElementById('calculate-btn');
+        const msg = document.getElementById('calc-unanswered');
+        if (answered >= total) {
+            btn.disabled = false;
+            msg.style.display = 'none';
+        } else {
+            btn.disabled = true;
+            const remaining = total - answered;
+            msg.textContent = 'Responda ' + (remaining === 1 ? 'la pregunta restante' : 'las ' + remaining + ' preguntas restantes') + ' para generar su diagnóstico';
+            msg.style.display = 'block';
+        }
+    }
+
+    function setAnswer(q, val) {
+        answers[q] = val;
+        const btnSi = document.getElementById('btn-' + q + '-si');
+        const btnNo = document.getElementById('btn-' + q + '-no');
+        const block = document.getElementById('qblock-' + q);
+        const feedback = document.getElementById('feedback-' + q);
+        const atRisk = isAtRisk(q);
+
+        btnSi.className = 'answer-btn';
+        btnNo.className = 'answer-btn';
+
+        if (val === 'si') {
+            btnSi.classList.add(atRisk ? 'risk-active' : 'active-yes');
+        } else {
+            btnNo.classList.add(atRisk ? 'risk-active' : 'active-no');
+        }
+
+        // Risk micro-feedback
+        if (atRisk) {
+            block.classList.add('answered-risk');
+            if (feedback) feedback.classList.add('visible');
+        } else {
+            block.classList.remove('answered-risk');
+            if (feedback) feedback.classList.remove('visible');
+        }
+
+        // Q8 conditional visibility: show Q8 only if Q7 = SÍ
+        if (q === 'q7') {
+            const q8Block = document.getElementById('qblock-q8');
+            if (val === 'si') {
+                q8Block.style.display = 'block';
+                q8Visible = true;
+            } else {
+                q8Block.style.display = 'none';
+                q8Visible = false;
+                delete answers['q8']; // reset Q8 if hidden
+            }
+        }
+
+        updateProgress();
+    }
+
+    // ──────────────────────────────────────────────
+    //  COLLAPSIBLE HINTS
+    // ──────────────────────────────────────────────
+    function toggleHint(btn) {
+        const hint = btn.nextElementSibling;
+        const isOpen = hint.style.display === 'block';
+        hint.style.display = isOpen ? 'none' : 'block';
+        btn.classList.toggle('open', !isOpen);
+    }
+
+    // ──────────────────────────────────────────────
+    //  CALCULATE
+    // ──────────────────────────────────────────────
+    let currentNivel = '';
+    let currentScore = 0;
+
+    function calcular() {
+        let score = 0;
+        for (const q in WEIGHTS) {
+            if (isAtRisk(q)) score += WEIGHTS[q];
+        }
+        currentScore = score;
+
+        const pct = Math.round((score / MAX_SCORE) * 100);
+
+        let nivel, tagline, fillClass, wordClass;
+        if (score <= 2) {
+            nivel = 'BAJO';
+            tagline = 'Su nivel de exposición es del ' + pct + '%. Existen áreas a fortalecer, pero el riesgo inmediato es limitado si mantiene sus protocolos actuales.';
+            fillClass = 'fill-bajo';
+            wordClass = 'nivel-bajo';
+        } else if (score <= 6) {
+            nivel = 'MODERADO';
+            tagline = 'Su nivel de exposición a sanciones es del ' + pct + '% debido a brechas que un tercero podría documentar sin dificultad.';
+            fillClass = 'fill-moderado';
+            wordClass = 'nivel-moderado';
+        } else if (score <= 10) {
+            nivel = 'ALTO';
+            tagline = 'Su nivel de exposición civil y administrativa es del ' + pct + '% por falta de automatización documental. La documentación disponible no es suficiente para su defensa.';
+            fillClass = 'fill-alto';
+            wordClass = 'nivel-alto';
+        } else {
+            nivel = 'CRÍTICO';
+            tagline = 'Su nivel de exposición civil, penal y administrativa es del ' + pct + '%. Un evento adverso hoy detonaría consecuencias inminentes en distintos frentes legales.';
+            fillClass = 'fill-critico';
+            wordClass = 'nivel-critico';
+        }
+        currentNivel = nivel;
+
+        // Render verdict
+        document.getElementById('risk-word').textContent = nivel;
+        document.getElementById('risk-word').className = 'risk-level-word ' + wordClass;
+        document.getElementById('risk-tagline').textContent = tagline;
+
+        const today = new Date();
+        document.getElementById('verdict-date').textContent =
+            today.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
+
+        setTimeout(() => {
+            const fill = document.getElementById('risk-fill');
+            fill.className = 'risk-score-fill ' + fillClass;
+            fill.style.width = Math.max(pct, 4) + '%';
+        }, 200);
+
+        const riskCount = Object.keys(WEIGHTS).filter(q => isAtRisk(q)).length;
+        document.getElementById('risk-areas-count').innerHTML =
+            '<strong>' + riskCount + ' de 8</strong> áreas presentan deficiencias de cumplimiento.';
+
+        // Breakdown grid
+        const areaMap = [
+            { qs: ['q1','q2'], label: 'Documentación', sub: 'Avisos y consentimientos' },
+            { qs: ['q3','q4'], label: 'Op. de salida', sub: 'Registro y canales' },
+            { qs: ['q5','q6'], label: 'Control de información', sub: 'Acceso a datos y protocolos' },
+            { qs: ['q7','q8'], label: 'Ruido/ambiental', sub: 'NOM-081' },
+        ];
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+        areaMap.forEach(area => {
+            const areaRisk = area.qs.some(q => isAtRisk(q));
+            const div = document.createElement('div');
+            div.className = 'breakdown-item ' + (areaRisk ? 'at-risk' : 'compliant');
+            div.innerHTML =
+                '<div class="breakdown-item-dot"></div>' +
+                '<div>' +
+                  '<div class="breakdown-item-name">' + area.label + '</div>' +
+                  '<div class="breakdown-item-status">' + (areaRisk ? 'Requiere atención' : 'Conforme') + '</div>' +
+                '</div>';
+            grid.appendChild(div);
+        });
+
+        // Personal liability card
+        renderPersonalLiability(score);
+
+        // Scenarios
+        renderScenarios(score);
+
+        // Fine reference
+        renderFines();
+
+        // Personalize CTA based on risk level
+        personalizeFormCTA(nivel);
+
+        // Show results
+        document.getElementById('results-section').style.display = 'block';
+        document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Show sticky CTA after a delay
+        setTimeout(() => {
+            document.getElementById('sticky-risk-level').textContent = nivel;
+            document.getElementById('sticky-cta').style.display = 'block';
+        }, 2000);
+    }
+
+    // ──────────────────────────────────────────────
+    //  PERSONALIZE FORM CTA
+    // ──────────────────────────────────────────────
+    function personalizeFormCTA(nivel) {
+        const btn = document.getElementById('form-submit-btn');
+        const title = document.getElementById('form-title');
+        if (nivel === 'BAJO') {
+            btn.textContent = 'Recibir mi checklist de cumplimiento →';
+            title.textContent = 'Reciba el Checklist de Cumplimiento para fortelecer su posición legal';
+        } else if (nivel === 'MODERADO') {
+            btn.textContent = 'Recibir las acciones prioritarias para mi colegio →';
+            title.textContent = 'Reciba las acciones prioritarias para reducir su exposición esta semana';
+        } else if (nivel === 'ALTO') {
+            btn.textContent = 'Recibir la guía de protección urgente →';
+            title.textContent = 'Su nivel de riesgo requiere acción inmediata — reciba la guía de protección';
+        } else {
+            btn.textContent = 'Recibir la guía de protección urgente →';
+            title.textContent = 'Nivel CRÍTICO detectado — reciba el plan de acción antes de que sea tarde';
+        }
+    }
+
+    function scrollToForm() {
+        document.getElementById('form-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ──────────────────────────────────────────────
+    //  PERSONAL LIABILITY CARD
+    // ──────────────────────────────────────────────
+    function renderPersonalLiability(score) {
+        const card = document.getElementById('pl-card');
+        const body = document.getElementById('pl-body');
+        const implicationsEl = document.getElementById('pl-implications');
+
+        const hasOperationalRisk = isAtRisk('q3') || isAtRisk('q5') || isAtRisk('q6');
+        const hasDataRisk = isAtRisk('q1') || isAtRisk('q2') || isAtRisk('q4');
+        const hasNoiseRisk = isAtRisk('q7') || isAtRisk('q8');
+
+        if (score <= 2) {
+            card.style.display = 'none';
+            return;
+        }
+
+        card.style.display = 'block';
+
+        let bodyText = 'Con base en sus respuestas, <strong>las deficiencias identificadas generan exposición personal</strong> para usted como director, no solo para la institución. El Art. 1920 del Código Civil Federal establece que mientras un menor esté bajo vigilancia del colegio, la responsabilidad civil recae en el director personalmente.';
+
+        if (score > 10) {
+            bodyText = '<strong>El nivel de riesgo identificado en este diagnóstico indica que, si se presenta un incidente hoy, la demanda puede dirigirse a usted en lo personal.</strong> El Código Civil Federal es explícito: el director asume la responsabilidad civil de los menores bajo su vigilancia. Con múltiples áreas deficientes, no hay documentación que lo proteja.';
+        }
+
+        body.innerHTML = bodyText;
+
+        const rows = [];
+        if (hasOperationalRisk) {
+            rows.push('Sin registro documentado de entregas, no puede demostrar que actuó con diligencia. La carga de la prueba se invierte: <strong>usted debe probar que hizo bien las cosas</strong>, no el padre que lo demanda.');
+        }
+        if (hasDataRisk) {
+            rows.push('El tratamiento de datos sin aviso de privacidad vigente es una infracción personal del responsable del tratamiento. La ley no limita la sanción a la persona moral.');
+        }
+        if (hasOperationalRisk || hasDataRisk) {
+            rows.push('Un maestro de guardia que cometa una omisión puede enfrentar proceso penal personal (CPF Art. 335). El colegio responde civil y administrativamente, <strong>pero no puede asumir la responsabilidad penal del individuo</strong>.');
+        }
+        if (hasNoiseRisk) {
+            rows.push('Las multas NOM-081 se generan contra el titular de la fuente fija y se acumulan por cada denuncia. Si el colegio renta, el propietario puede verse involucrado. Si es propio, los adeudos se integran al predio.');
+            rows.push('Un proceso de megáfono no genera ningún registro de entrega. Si hay una demanda civil por entrega indebida de un menor, el director debe demostrar que actuó con diligencia — <strong>y sin registro, esa demostración es imposible.</strong> El Art. 1920 CCF pone la carga de la prueba sobre el director, no sobre el padre que demanda.');
+        }
+
+        implicationsEl.innerHTML = rows.map(r =>
+            '<div class="pl-implication-row">' +
+            '<div class="pl-implication-dot"></div>' +
+            '<div class="pl-implication-text">' + r + '</div>' +
+            '</div>'
+        ).join('');
+    }
+
+    // ──────────────────────────────────────────────
+    //  SCENARIOS
+    // ──────────────────────────────────────────────
+    const ALL_SCENARIOS = [
+        {
+            id: 'sc-padre-abogado',
+            trigger: () => isAtRisk('q1') || isAtRisk('q3'),
+            color: 'sc-red',
+            icon: '⚖️',
+            title: 'El padre con abogado',
+            body: [
+                'Un padre en proceso de divorcio exige al colegio demostrar <strong>a quién le entregaron a su hijo el 15 de noviembre del año pasado a las 12:53 pm</strong>. No pregunta por la semana pasada — pregunta por hace meses. Porque ahí es donde el abogado sabe que el colegio ya no tiene nada.',
+                'Si el colegio tiene algún registro — una libreta, un Excel — pero no puede encontrar el dato de esa fecha específica, el abogado presenta ejercicio de derechos ARCO. El colegio tiene 20 días hábiles para entregar la información organizada. <strong>Los derechos ARCO no tienen fecha de vencimiento:</strong> mientras los datos existan en poder del colegio, el padre puede pedirlos. Multa por no responder en tiempo: desde 100 UMAs hasta posible clausura de operaciones.',
+                'Y si el colegio no tiene registro alguno — ni libreta, ni sistema, ni nada — el problema es peor: ante una demanda civil, el Art. 1920 del Código Civil exige al director demostrar que entregó al menor con diligencia. Sin registro, <strong>no tiene con qué defenderse</strong>. No es que se libre del problema por no tener datos — es que se queda sin escudo.',
+                'El proceso no se detiene aunque usted crea que el padre no tiene razón. <strong>Un expediente abierto consume tiempo directivo, honorarios de abogados y reputación — incluso si usted "gana" al final.</strong>',
+            ],
+            consequence: 'Con registro incompleto: expediente ARCO + multa federal + meses de proceso. Sin registro alguno: demanda civil directa al patrimonio personal del director. Ambos escenarios son reales.'
+        },
+        {
+            id: 'sc-whatsapp',
+            trigger: () => isAtRisk('q4'),
+            color: 'sc-amber',
+            icon: '📱',
+            title: 'WhatsApp no es un canal neutro — es el registro que los incrimina',
+            body: [
+                'El colegio cree que WhatsApp es solo una herramienta de coordinación. La ley lo ve diferente: es tratamiento de datos personales de menores en dispositivos sin medidas de seguridad, sin base legal, y sin consentimiento de los padres para ese uso específico.',
+                'Cuando un padre pone una queja formal o una autoridad abre una investigación, lo primero que se solicita es evidencia de cómo operaban. El director muestra el chat — porque es lo único que tiene. Y ese chat demuestra: nombres de alumnos en teléfonos personales de maestros, sin control de acceso, sin registro de quién vio qué, <strong>sin ninguna medida que el colegio pudiera haber tomado para proteger esa información.</strong>',
+                'El colegio no usó mal WhatsApp. El colegio usó WhatsApp. Y eso ya es suficiente para que la evidencia esté en su contra.',
+            ],
+            consequence: 'La LFPDPPP no distingue entre un sistema profesional y un chat de WhatsApp. Si los datos circulan sin base legal, el responsable responde — independientemente del canal.'
+        },
+        {
+            id: 'sc-control-perdido',
+            trigger: () => isAtRisk('q4'),
+            color: 'sc-red',
+            icon: '📲',
+            title: 'El dato que ya no puede recuperar',
+            body: [
+                'En este momento, los nombres de sus alumnos están en los teléfonos personales de sus maestros. No en un servidor del colegio — en dispositivos que usted no administra, no controla y sobre los que no tiene ninguna autoridad legal.',
+                '<strong>Piense en cuántas cosas pueden pasar sin que nadie tenga mala intención:</strong> una maestra reenvía por error la lista al grupo equivocado. Un maestro comparte el chat con un colega de otra escuela para "ver cómo lo hacen". Alguien toma captura de pantalla de un grupo. Un teléfono se pierde en el metro un martes. A otro se lo roban. Un maestro que renunció molesto decide reenviar la información que tiene.',
+                'Cada uno de esos escenarios ya ocurrió en algún colegio en México. <strong>Ninguno requiere un actor malicioso planificado. Solo requiere que la vida normal suceda.</strong> Y cuando pasa, el colegio no se entera, no puede revocar el acceso, no puede notificar a los padres afectados, y no puede demostrar que tomó alguna medida para evitarlo.',
+                'Si después de un incidente una autoridad pregunta cómo operaban, el historial de WhatsApp va a demostrar exactamente esto: que el colegio usó teléfonos personales de empleados como repositorio de datos de menores, sin contrato, sin medidas de seguridad, sin control de acceso.',
+            ],
+            consequence: 'El chat no es solo un canal de comunicación — es evidencia de que el colegio nunca tuvo control sobre sus propios datos. Y esa evidencia la generó el colegio mismo.'
+        },
+        {
+            id: 'sc-registro',
+            trigger: () => isAtRisk('q3'),
+            color: 'sc-red',
+            icon: '📋',
+            title: '"Nosotros sí llevamos control" — las 4 respuestas que no funcionan',
+            body: [
+                '<strong>"Las maestras avisan por el grupo de WhatsApp."</strong> ¿Quién del colegio audita ese grupo un año después? Los mensajes se pueden editar, se pueden borrar, y las cuentas pertenecen a los números privados de las maestras. Si una maestra renuncia y cambia de teléfono, el colegio acaba de perder el "registro" completo de meses de operaciones. Usar WhatsApp no crea una bitácora legal — es plática efímera que desaparece.',
+                '<strong>"Tenemos cámaras."</strong> Un padre exige saber quién recogió a su hijo hace 3 semanas. El director dice: "Podemos revisar el CCTV." Pero el disco se sobreescribió a los 7 días. O la grabación muestra a alguien saliendo con el niño — pero no documenta quién del colegio autorizó esa entrega. Además, <strong>el valor probatorio de un video sin un acta firmada que lo sustente es severamente cuestionado por los peritos en juzgados familiares mexicanos.</strong>',
+                '<strong>"La maestra apunta en una libreta."</strong> Tal vez hoy sí. ¿Pero tiene la libreta de marzo? ¿La de noviembre del año pasado? ¿Está completa? ¿Tiene hora exacta? ¿Identifica quién del colegio validó? Un cuaderno en un cajón no es un registro legal — es un papel que se puede perder, dañar, o que nunca fue llenado bien en un día de lluvia con 200 papás en la puerta.',
+                '<strong>"Lo tenemos en el sistema / Excel."</strong> Una hoja de cálculo simple carece de <strong>trazabilidad inmutable (Audit Trail)</strong>. No registra qué usuario la modificó ni a qué hora alteró la celda. Al no haber candados informáticos formales que impidan la manipulación posterior al hecho, ante un peritaje judicial, el documento pierde todo su valor probatorio.',
+            ],
+            consequence: 'Un registro legal necesita 4 cosas: hora exacta, identidad de quien recogió, nombre de quien autorizó del colegio, y que no se pueda alterar después. Si falta cualquiera de las 4, no protege a nadie.'
+        },
+        {
+            id: 'sc-altavoz',
+            trigger: () => isAtRisk('q7'),
+            color: 'sc-amber',
+            icon: '📢',
+            title: 'El megáfono: dos problemas que se combinan',
+            body: [
+                '<strong>Problema 1 — Ruido.</strong> La NOM-081 fija 55 dB en zonas residenciales. Un altavoz escolar puede superar ese límite con facilidad. Una sola denuncia vecinal activa inspección con sonómetro. Y cada denuncia es independiente: el vecino que descubre ese mecanismo puede denunciar cada día del año escolar.',
+                '<strong>Problema 2 — Cero registro.</strong> Si en la salida se llama a los niños a gritos por el altavoz, no existe ningún proceso formal: no hay lista de quién salió, no hay validación de quién los recogió, no hay nombre de quién del colegio autorizó la entrega. Las palabras del megáfono se las lleva el viento — y con ellas, toda evidencia de lo que pasó.',
+                'Aquí es donde se juntan los dos problemas: <strong>si un padre demanda al colegio por una entrega indebida, el director tiene la obligación legal de demostrar que actuó con diligencia.</strong> El Art. 1920 del Código Civil Federal invierte la carga de la prueba — no es el padre quien debe probar que hubo negligencia, es el colegio quien debe probar que no la hubo. Con un proceso de megáfono, esa prueba no existe. No hay bitácora, no hay timestamp, no hay nombre de quién entregó ni quién recibió. El colegio enfrenta una demanda civil sin ningún elemento para defenderse.',
+                'En casos de menores entregados a personas no autorizadas — divorcios conflictivos, órdenes de restricción, secuestros frustrados — la ausencia total de registro no es una circunstancia atenuante. Es el elemento que convierte la negligencia civil en posible responsabilidad penal del director personalmente.',
+            ],
+            consequence: 'Ruido + cero registro = doble exposición. La NOM-081 genera la multa. La ausencia de proceso deja al director sin defensa si hay una demanda civil o penal por la entrega de un menor.'
+        },
+        {
+            id: 'sc-antecedente',
+            trigger: () => isAtRisk('q8') && !isAtRisk('q7'),
+            color: 'sc-red',
+            icon: '📁',
+            title: 'El antecedente que no desaparece',
+            body: [
+                'Ya recibieron una queja formal de ruido. Ese expediente existe en los registros de la autoridad municipal o estatal.',
+                '<strong>La segunda queja no requiere nueva medición.</strong> El antecedente documentado es suficiente para aplicar sanción directa. Y si la primera queja generó una resolución, el incumplimiento de esa resolución activa consecuencias adicionales: clausura del equipo, arresto administrativo o crédito fiscal sobre el predio.',
+                'Lo que parece resuelto — "pagamos la multa y ya" — en realidad dejó abierta una ventana que cualquier vecino puede usar en cualquier momento.',
+            ],
+            consequence: 'Un antecedente de queja convierte cualquier evento futuro con ruido en un riesgo de sanción inmediata sin necesidad de nuevo proceso.'
+        },
+        {
+            id: 'sc-critico',
+            trigger: () => {
+                let sc = 0;
+                for (const q in WEIGHTS) if (isAtRisk(q)) sc += WEIGHTS[q];
+                return sc > 10;
+            },
+            color: 'sc-red',
+            icon: '⚠',
+            title: 'Cuando se activan varios frentes a la vez',
+            body: [
+                'El escenario más costoso no es una multa grande — es cuando <strong>varios frentes se activan al mismo tiempo</strong>: un padre que hace ejercicio de derechos ARCO mientras el vecino pone una denuncia por ruido mientras una ex empleada reporta que las contraseñas eran compartidas.',
+                'Cada frente requiere atención legal por separado. Cada uno consume tiempo directivo. Y el conjunto crea una percepción pública — entre familias, entre personal, entre prospectos — que ninguna campaña de comunicación puede corregir rápidamente.',
+                'Las instituciones en esta situación no colapsan por una sola razón. Colapsan porque <strong>no tenían documentación para defenderse en ninguno de los frentes</strong>.',
+            ],
+            consequence: 'La exposición crítica no es un evento — es la confluencia de varios eventos simultáneos contra una institución que no puede demostrar que hizo las cosas bien.'
+        },
+        {
+            id: 'sc-director-personal',
+            trigger: () => isAtRisk('q3') || isAtRisk('q6'),
+            color: 'sc-red',
+            icon: '👤',
+            title: 'La demanda que llega a su nombre, no al del colegio',
+            body: [
+                'La mayoría de los directores asumen que, si algo sale mal, el colegio absorbe el problema. El Código Civil Federal no funciona así. El <strong>Art. 1920 transfiere la responsabilidad civil al director personalmente</strong> mientras el menor está bajo la vigilancia del plantel.',
+                'Un padre en proceso de separación conflictiva demanda al colegio por entregar a su hijo a la ex pareja, quien no tenía autorización documentada. El colegio no tiene protocolo escrito de custodias. No hay registro de quién tomó la decisión de entregar al menor ni con qué respaldo. El abogado del padre presenta la demanda <strong>contra usted en lo personal</strong> además de contra el colegio. Porque la ley lo permite. Porque el colegio es una figura jurídica — y usted es quien ejercía la vigilancia.',
+                'Y aquí viene lo que pocos directores saben: <strong>esta demanda puede llegar hasta 2 años después del incidente</strong> (Art. 1934 CCF). ¿Tiene usted el registro de entrega de hace 2 años? ¿Puede probar exactamente a quién le entregó al alumno Pérez el 14 de marzo del año pasado? Si la respuesta es no — esa es exactamente la ventana que el abogado del padre va a usar. Y en casos que involucran derechos fundamentales de menores, la Suprema Corte ha abierto la puerta a plazos aún más amplios.',
+                '<strong>La legislación vigente permite la acción directa contra su patrimonio personal y cuentas bancarias para cubrir indemnizaciones derivadas de una entrega que el colegio no logró documentar.</strong>',
+            ],
+            consequence: 'Art. 1920 CCF: la responsabilidad civil alcanza al director personalmente. Art. 1934: la demanda puede llegar hasta 2 años después — o más si involucra derechos de menores. Sin registro, no hay defensa.'
+        },
+        {
+            id: 'sc-maestro-penal',
+            trigger: () => isAtRisk('q3') || isAtRisk('q5') || isAtRisk('q6'),
+            color: 'sc-amber',
+            icon: '🚨',
+            title: 'El maestro que entregó al niño a la persona equivocada',
+            body: [
+                'Un maestro en la puerta recibe a un señor que dice ser el tío del alumno Ramírez. No hay lista formal de personas autorizadas. No hay protocolo escrito. El maestro conoce a la familia "de vista" y decide entregarle al niño. Esa noche, la madre llama desesperada: ese señor no debía tener al niño. Hay un proceso de custodia activo. El colegio no lo sabía — o lo sabía pero no lo tenía documentado.',
+                'La investigación llega al maestro que tomó la decisión. <strong>¿Con base en qué instrucción entregó al menor? ¿Quién le autorizó? ¿Existe algún registro de que verificó la identidad?</strong> No hay nada. No hay protocolo que lo respalde. No hay registro que demuestre que siguió un proceso. El maestro queda expuesto personalmente.',
+                'Ante una denuncia por sustracción de menores entre familiares, la fiscalía investiga directamente al individuo que ejecutó la entrega. En múltiples casos en México, directivos y docentes han sido vinculados a proceso por <strong>omisión de cuidado</strong> o <strong>negligencia inexcusable</strong>. La fiscalía no acusa al colegio como edificio — acusa al adulto que estaba a cargo y operó a ciegas.',
+            ],
+            consequence: 'La responsabilidad penal individual por omisión de cuidado no se transfiere al colegio. Sin protocolo documentado ni registro de entrega, la institución no puede proteger al maestro — y el maestro no puede protegerse a sí mismo.'
+        },
+    ];
+
+    function renderScenarios(score) {
+        const container = document.getElementById('scenarios-container');
+        container.innerHTML = '';
+        let shown = 0;
+
+        ALL_SCENARIOS.forEach(sc => {
+            if (!sc.trigger()) return;
+            if (shown >= 4) return;
+
+            const div = document.createElement('div');
+            div.className = 'scenario-card ' + sc.color;
+            div.innerHTML =
+                '<div class="scenario-card-header">' +
+                  '<span class="scenario-icon">' + sc.icon + '</span>' +
+                  '<span class="scenario-title">' + sc.title + '</span>' +
+                '</div>' +
+                '<div class="scenario-card-body">' +
+                  sc.body.map(p => '<p>' + p + '</p>').join('') +
+                  '<div class="scenario-consequence">' + sc.consequence + '</div>' +
+                '</div>';
+            container.appendChild(div);
+            shown++;
+        });
+
+        if (shown === 0) {
+            container.innerHTML =
+                '<div class="scenario-card sc-navy">' +
+                '<div class="scenario-card-header"><span class="scenario-icon">✓</span>' +
+                '<span class="scenario-title">Postura de cumplimiento razonable</span></div>' +
+                '<div class="scenario-card-body"><p>Sus respuestas indican que la institución cuenta con los elementos básicos de documentación y operación. Continúe fortaleciendo las áreas donde aún hay oportunidad.</p></div></div>';
+        }
+    }
+
+    // ──────────────────────────────────────────────
+    //  FINE REFERENCE
+    // ──────────────────────────────────────────────
+    function renderFines() {
+        const rows = [];
+
+        if (isAtRisk('q1') || isAtRisk('q2')) {
+            rows.push({ label: 'Infracción LFPDPPP — ausencia o deficiencia de aviso de privacidad (Art. 15–16)', amount: '$18,000 – $480,000 MXN' });
+            rows.push({ label: 'Infracción LFPDPPP — datos sensibles de menores sin consentimiento explícito (Art. 9)', amount: '$72,000 – $2.4 M MXN' });
+        }
+        if (isAtRisk('q4')) {
+            rows.push({ label: 'Tratamiento excesivo / no autorizado de datos personales (LFPDPPP Art. 7)', amount: '$36,000 – $1.2 M MXN' });
+        }
+        if (isAtRisk('q7')) {
+            rows.push({ label: 'NOM-081-SEMARNAT — multa por denuncia de ruido, zona residencial (CDMX)', amount: '$1,194 – $4,342 por denuncia' });
+            rows.push({ label: 'NOM-081-SEMARNAT — multa máxima por denuncia (Nuevo León)', amount: 'Hasta $21,504 por denuncia' });
+            rows.push({ label: 'Responsabilidad civil — demanda por entrega indebida sin registro operativo (CCF Art. 1910 + 1920). El colegio no puede probar diligencia si no existe ningún proceso documentado', amount: 'Daños y perjuicios a determinar por juez' });
+            rows.push({ label: 'Inversión de carga de la prueba (CCF Art. 1920) — el director debe probar que actuó con diligencia. Sin registro de entrega, esa defensa no existe', amount: 'Exposición personal del director' });
+        }
+        if (isAtRisk('q8')) {
+            rows.push({ label: 'Antecedente de queja — reincidencia activa sanción directa sin nueva medición', amount: 'Desde la primera resolución' });
+        }
+        if (rows.length === 0) {
+            rows.push({ label: 'LFPDPPP — rango general de sanciones para responsables privados', amount: '$18,000 – $2.4 M MXN' });
+        }
+
+        const container = document.getElementById('fine-ref-rows');
+        container.innerHTML = rows.map(r =>
+            '<div class="fine-row">' +
+            '<span class="fine-label">' + r.label + '</span>' +
+            '<span class="fine-amount">' + r.amount + '</span>' +
+            '</div>'
+        ).join('');
+    }
+
+    // ──────────────────────────────────────────────
+    //  FORM
+    // ──────────────────────────────────────────────
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+        updateProgress();
+    });
+
+    // Matrícula inline selection
+    function selectMatricula(label) {
+        document.querySelectorAll('.matricula-option').forEach(el => el.classList.remove('selected'));
+        label.classList.add('selected');
+    }
+
+    document.getElementById('f-whatsapp').addEventListener('input', function() {
+        let v = this.value.replace(/\D/g, '').slice(0, 10);
+        if (v.length > 6)      v = v.slice(0,2) + ' ' + v.slice(2,6) + ' ' + v.slice(6);
+        else if (v.length > 2) v = v.slice(0,2) + ' ' + v.slice(2);
+        this.value = v;
+    });
+
+    function submitForm(e) {
+        e.preventDefault();
+        const nombre   = document.getElementById('f-nombre').value.trim();
+        const colegio  = document.getElementById('f-colegio').value.trim();
+        const telefono = document.getElementById('f-whatsapp').value.replace(/\s/g, '');
+
+        if (telefono.length !== 10) {
+            alert('Por favor ingrese un número de WhatsApp de 10 dígitos.');
+            return;
+        }
+
+        const selectedMatricula = document.querySelector('input[name="matricula"]:checked');
+        if (!selectedMatricula) {
+            alert('Por favor seleccione su matrícula aproximada.');
+            return;
+        }
+
+        const matricula = selectedMatricula.value;
+        const firstName = nombre.split(' ')[0];
+        const nivelTxt = currentNivel;
+
+        const matriculaLabel = matricula === 'menos150' ? 'Menos de 150 alumnos'
+                             : matricula === '150a350'  ? '150 a 350 alumnos'
+                             :                           'Más de 350 alumnos';
+
+        // Build WA message
+        const waNum = '5215512345678';
+        const msg = encodeURIComponent(
+            'Hola, acabo de completar el diagnóstico de exposición legal de Ekole.\n\n' +
+            'Mi colegio es: ' + colegio + '\n' +
+            'Matrícula aproximada: ' + matriculaLabel + '\n' +
+            'Mi nivel de riesgo fue: ' + nivelTxt + '\n\n' +
+            'Me gustaría recibir el checklist de cumplimiento LFPDPPP.'
+        );
+
+        document.getElementById('ty-wa-link').href = 'https://wa.me/' + waNum + '?text=' + msg;
+
+        // Share link
+        const shareMsg = encodeURIComponent(
+            '¿Ya evaluaste el nivel de exposición legal de tu colegio? Hazlo gratis aquí: https://www.ekole.app/diagnostico'
+        );
+        document.getElementById('ty-share-link').href = 'https://wa.me/?text=' + shareMsg;
+
+        // Personalize Thank You
+        document.getElementById('ty-title').textContent = firstName + ', recibido.';
+
+        if (nivelTxt === 'ALTO' || nivelTxt === 'CRÍTICO') {
+            document.getElementById('ty-desc').textContent =
+                'Su nivel de riesgo ' + nivelTxt + ' requiere atención esta semana. Le enviamos el checklist de protección al ' +
+                telefono.slice(0,2) + ' ' + telefono.slice(2,6) + ' ' + telefono.slice(6) +
+                ' en los próximos minutos. Use el botón de abajo para recibirlo de inmediato.';
+        } else {
+            document.getElementById('ty-desc').textContent =
+                'Le enviamos el Checklist de Cumplimiento LFPDPPP al ' +
+                telefono.slice(0,2) + ' ' + telefono.slice(2,6) + ' ' + telefono.slice(6) +
+                ' en los próximos minutos. Si prefiere confirmación inmediata, use el botón de abajo.';
+        }
+
+        document.getElementById('ty-risk-reminder').innerHTML =
+            'Su diagnóstico registró nivel de riesgo <strong>' + nivelTxt + '</strong>. ' +
+            'El checklist le ayudará a identificar cuáles son los pasos concretos para reducir esa exposición — y cuáles puede mostrar a su abogado.';
+
+        const riskCount = Object.keys(WEIGHTS).filter(q => isAtRisk(q)).length;
+        document.getElementById('ty-next-text').textContent =
+            'En las próximas 48 horas le enviaremos un análisis personalizado basado en su matrícula de ' + matriculaLabel.toLowerCase() +
+            ' y las ' + riskCount + ' áreas de riesgo que identificó — con los pasos concretos que otros colegios ya ejecutaron para cerrar esas brechas.';
+
+        // Hide form, show thank you
+        document.getElementById('form-section').style.display = 'none';
+        document.getElementById('sticky-cta').style.display = 'none';
+        document.getElementById('thankyou-section').style.display = 'block';
+        document.getElementById('thankyou-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+</script>
+
+</body>
+</html>
